@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Edukasi Bangun Datar dan Bangun Ruang - UNPAS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Fredoka', sans-serif; box-sizing: border-box; }
+    html, body, #app { height: 100%; width: 100%; margin: 0; padding: 0; }
+    .bounce { animation: bounce 2.5s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+    .pulse-star { animation: pulseStar 1.5s infinite; }
+    @keyframes pulseStar { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+    .slide-in { animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes slideIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .fade-in { animation: fadeIn 0.6s ease-out; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .float { animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .progress-fill { transition: width 0.5s ease; }
+    .btn-game { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; position: relative; overflow: hidden; }
+    .btn-game:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(0,0,0,0.25); }
+    .btn-game:active { transform: translateY(-1px); }
+    .correct-flash { animation: correctFlash 0.7s ease; }
+    @keyframes correctFlash { 0%{background-color:inherit} 50%{background-color:#86efac;transform:scale(1.02)} 100%{background-color:inherit} }
+    .wrong-flash { animation: wrongFlash 0.7s ease; }
+    @keyframes wrongFlash { 0%{background-color:inherit} 25%{background-color:#fca5a5} 50%{transform:translateX(-3px)} 75%{background-color:#fca5a5;transform:translateX(3px)} 100%{background-color:inherit;transform:translateX(0)} }
+    .spin { animation: spin 2s linear infinite; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .glow { animation: glow 2.5s ease-in-out infinite; }
+    @keyframes glow { 0%,100%{filter:drop-shadow(0 0 8px rgba(139,92,246,0.6))} 50%{filter:drop-shadow(0 0 20px rgba(139,92,246,0.9))} }
+    .shine { animation: shine 2.5s ease-in-out infinite; }
+    @keyframes shine { 0%,100%{opacity:0.9} 50%{opacity:1} }
+    .gradient-text { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+    h1, h2 { font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: -0.5px; }
+    .card-glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    .btn-premium { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4); }
+    .btn-premium:hover { box-shadow: 0 12px 24px rgba(102, 126, 234, 0.6); }
+    .star-icon { color: #fbbf24; }
+    .trophy-icon { color: #fcd34d; }
+    /* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 2rem !important;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.6rem !important;
+  }
+
+  .card-glass {
+    padding: 1rem !important;
+  }
+
+  iframe {
+    height: 220px !important;
+  }
+
+  .btn-game {
+    font-size: 14px;
+    padding: 12px !important;
+  }
+
+  #header-bar {
+    padding: 10px;
+  }
+
+  #header-bar span {
+    font-size: 12px;
+  }
+
+  .grid {
+    gap: 12px !important;
+  }
+
+  .text-7xl {
+    font-size: 4rem !important;
+  }
+
+  .text-6xl {
+    font-size: 3rem !important;
+  }
+
+  .rounded-3xl {
+    border-radius: 1.5rem !important;
+  }
+
+  .max-w-4xl,
+  .max-w-2xl,
+  .max-w-md {
+    width: 100% !important;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-x-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+  <div id="app" class="w-full h-full overflow-auto">
+   <!-- HEADER STICKY -->
+   <header id="header-bar" class="hidden sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 border-b border-purple-200">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+     <button onclick="showPage('menu')" class="flex items-center gap-2 text-purple-700 font-bold btn-game hover:text-purple-900"> <i data-lucide="home" class="w-5 h-5"></i> <span class="hidden sm:inline">Menu</span> </button>
+     <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5 text-yellow-600 font-bold text-sm bg-yellow-50 px-3 py-1.5 rounded-full"> <i data-lucide="star" class="w-4 h-4 star-icon"></i> <span id="score-display">0</span> </span> <span class="flex items-center gap-1.5 text-amber-600 font-bold text-sm bg-amber-50 px-3 py-1.5 rounded-full"> <i data-lucide="trophy" class="w-4 h-4 trophy-icon"></i> <span id="trophy-display">0</span> </span> <button onclick="playSound('click')" class="text-purple-600 hover:text-purple-800 transition"> <i data-lucide="volume-2" class="w-5 h-5"></i> </button>
+     </div>
+    </div>
+   </header>
+   <div class="max-w-6xl mx-auto px-4 py-6 w-full">
+    <!-- HALAMAN OPENING -->
+    <section id="page-opening" class="slide-in min-h-screen flex flex-col items-center justify-center text-center py-12">
+     <div class="mb-8 flex gap-6 justify-center items-center">
+      <div class="bounce">
+       <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-4xl shadow-xl">
+        📐
+       </div>
+      </div>
+      <div class="text-4xl opacity-70">
+       ×
+      </div>
+      <div class="bounce" style="animation-delay: 0.2s">
+       <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-4xl shadow-xl">
+        🎮
+       </div>
+      </div>
+     </div>
+     <h1 id="opening-title" class="text-4xl md:text-6xl font-bold mb-3 gradient-text drop-shadow-lg">Game Edukasi<br>
+       Bangun Datar &amp; Ruang</h1>
+     <p class="text-white/90 text-lg md:text-xl mb-2">Belajar Matematika Jadi Seru! 🚀</p>
+     <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 my-8 max-w-md border border-white/20 text-center">
+
+  <!-- LOGO UNPAS -->
+  <img 
+    src="unpas.png"
+    alt="Logo UNPAS"
+    class="w-24 h-24 mx-auto mb-4 drop-shadow-lg"
+  >
+
+      <p class="text-white/80 text-sm mb-4">Program Studi Pendidikan Matematika</p>
+      <p class="text-white font-bold text-lg mb-3">Universitas Pasundan</p>
+      <div class="h-px bg-gradient-to-r from-transparent via-white to-transparent my-4"></div>
+      <p id="creator-text" class="text-white/70 text-sm">Dibuat oleh: <strong>Muhammad Teguh Herlambang (255050016) </strong></p>
+     </div>
+     <p id="mascot-greeting" class="text-purple-200 bg-gradient-to-r from-purple-700/30 to-blue-700/30 backdrop-blur rounded-full px-6 py-2 text-sm mb-8 border border-white/20">👋 Hai! Aku <strong id="mascot-name-opening"> Teguh WonderMath</strong>, siap belajar? 🎓</p><button onclick="showPage('menu'); playSound('success')" class="btn-premium text-white text-xl font-bold px-10 py-4 rounded-full shadow-2xl hover:shadow-3xl mb-6"> 🚀 MULAI PETUALANGAN </button>
+     <p class="text-white/50 text-xs mt-4">Click atau tekan tombol untuk lanjut →</p>
+    </section><!-- HALAMAN MENU UTAMA -->
+    <section id="page-menu" class="hidden slide-in py-8 min-h-screen">
+     <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold text-white drop-shadow mb-2">📚 MENU UTAMA</h2>
+      <p class="text-white/70">Pilih aktivitas belajarmu!</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+      <button onclick="showPage('materi'); playSound('click')" class="btn-game bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-blue-300/30"> <i data-lucide="book-open" class="w-10 h-10"></i> <span class="font-bold text-center">Materi</span> </button> <button onclick="showPage('quiz'); playSound('click')" class="btn-game bg-gradient-to-br from-purple-500 to-purple-700 hover:from-purple-600 hover:to-purple-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-purple-300/30"> <i data-lucide="help-circle" class="w-10 h-10"></i> <span class="font-bold text-center">Quiz</span> </button> <button onclick="showPage('latihan'); playSound('click')" class="btn-game bg-gradient-to-br from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-green-300/30"> <i data-lucide="calculator" class="w-10 h-10"></i> <span class="font-bold text-center">Latihan</span> </button> <button onclick="showPage('tebak'); playSound('click')" class="btn-game bg-gradient-to-br from-pink-500 to-pink-700 hover:from-pink-600 hover:to-pink-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-pink-300/30"> <i data-lucide="target" class="w-10 h-10"></i> <span class="font-bold text-center">Tebak</span> </button> <button onclick="showPage('video'); playSound('click')" class="btn-game bg-gradient-to-br from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-red-300/30"> <i data-lucide="play-circle" class="w-10 h-10"></i> <span class="font-bold text-center">Video</span> </button> <button onclick="showPage('skor'); playSound('click')" class="btn-game bg-gradient-to-br from-yellow-500 to-yellow-700 hover:from-yellow-600 hover:to-yellow-800 text-white rounded-2xl p-6 flex flex-col items-center gap-3 shadow-lg border border-yellow-300/30"> <i data-lucide="trophy" class="w-10 h-10"></i> <span class="font-bold text-center">Skor</span> </button>
+     </div>
+     <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
+      <button onclick="showPage('tentang'); playSound('click')" class="btn-game bg-white/20 hover:bg-white/30 text-white rounded-xl px-6 py-3 font-bold border border-white/30 backdrop-blur"> <i data-lucide="info" class="w-5 h-5 inline mr-2"></i>Tentang </button> <button onclick="playSound('click'); setTimeout(() => { alert('Terima kasih telah bermain! 👋'); showPage('opening'); }, 200)" class="btn-game bg-red-500/20 hover:bg-red-500/30 text-white rounded-xl px-6 py-3 font-bold border border-red-300/30 backdrop-blur"> <i data-lucide="log-out" class="w-5 h-5 inline mr-2"></i>Keluar </button>
+     </div>
+     <div class="mt-8 flex justify-center">
+      <div class="float bg-white/10 backdrop-blur-md rounded-2xl p-4 max-w-sm border border-white/20">
+       <div class="text-4xl mb-2">
+        🧑‍🏫
+       </div>
+       <p class="text-white/80 text-sm"><strong id="mascot-tip-name"> Teguh </strong> berkata: "Jangan lupa istirahat ya! Belajar sambil bermain lebih menyenangkan! 😊"</p>
+      </div>
+     </div>
+    </section><!-- HALAMAN MATERI -->
+    <section id="page-materi" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-6 text-center">📐 MATERI PEMBELAJARAN</h2>
+     <div class="flex flex-wrap gap-3 justify-center mb-6">
+      <button onclick="showMateri('datar'); playSound('click')" id="btn-datar" class="btn-game bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-full font-bold shadow-md"> ◾ Bangun Datar </button> <button onclick="showMateri('ruang'); playSound('click')" id="btn-ruang" class="btn-game bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-full font-bold backdrop-blur border border-white/30"> ◾ Bangun Ruang </button>
+     </div><!-- VIDEO PEMBELAJARAN BANGUN DATAR -->
+     <div id="video-materi-datar" class="bg-gradient-to-r from-blue-600/20 to-blue-700/20 backdrop-blur rounded-2xl p-6 mb-6 border border-blue-300/30 hidden">
+      <div class="flex items-center gap-2 mb-3"><i data-lucide="video" class="w-5 h-5 text-blue-400"></i>
+       
+      </div>
+     </div><!-- BANGUN DATAR -->
+     <div id="materi-datar" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <!-- Persegi -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-blue-200">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded flex items-center justify-center text-xl shadow">
+         ◾
+        </div>
+        <h3 class="font-bold text-blue-700 text-lg">Persegi</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> Bangun 4 sisi yang sama panjang, sudut 90°</p>
+       <p class="text-xs bg-blue-50 rounded p-2 text-blue-800 mb-2">✓ Ciri: 4 sisi sama, 4 sudut siku-siku, 2 diagonal sama</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = s² | Keliling = 4s</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Ubin, kotak</p>
+      </div><!-- Persegi Panjang -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-purple-200" style="animation-delay: 0.1s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded flex items-center justify-center text-xl shadow">
+         ▭
+        </div>
+        <h3 class="font-bold text-purple-700 text-lg">Persegi Panjang</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 2 pasang sisi sejajar sama panjang</p>
+       <p class="text-xs bg-purple-50 rounded p-2 text-purple-800 mb-2">✓ Ciri: 4 sudut 90°, diagonalnya sama &amp; saling bisect</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = p×l | Keliling = 2(p+l)</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Buku, pintu, layar</p>
+      </div><!-- Segitiga -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-green-200" style="animation-delay: 0.2s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded flex items-center justify-center text-xl shadow">
+         △
+        </div>
+        <h3 class="font-bold text-green-700 text-lg">Segitiga</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> Bangun 3 sisi &amp; 3 sudut</p>
+       <p class="text-xs bg-green-50 rounded p-2 text-green-800 mb-2">✓ Ciri: Jumlah sudut = 180°, bisa sama/berbeda sisi</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = ½×a×t | Keliling = a+b+c</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Atap rumah, rambu</p>
+      </div><!-- Lingkaran -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-yellow-200" style="animation-delay: 0.3s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-xl shadow">
+         ●
+        </div>
+        <h3 class="font-bold text-yellow-700 text-lg">Lingkaran</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> Semua titik tepi sama dari pusat</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 mb-2">✓ Ciri: 1 pusat, jari-jari sama, simetri tak terbatas</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = πr² | Keliling = 2πr</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Roda, jam, koin</p>
+      </div><!-- Jajar Genjang -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-orange-200" style="animation-delay: 0.4s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded flex items-center justify-center text-xl shadow">
+         ▭
+        </div>
+        <h3 class="font-bold text-orange-700 text-lg">Jajar Genjang</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 2 pasang sisi sejajar, sudut ≠ 90°</p>
+       <p class="text-xs bg-orange-50 rounded p-2 text-orange-800 mb-2">✓ Ciri: Sisi sejajar sama panjang, diagonal tidak sama</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = a×t | Keliling = 2(a+b)</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Kotak miring</p>
+      </div><!-- Trapesium -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-pink-200" style="animation-delay: 0.5s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded flex items-center justify-center text-xl shadow">
+         ⌢
+        </div>
+        <h3 class="font-bold text-pink-700 text-lg">Trapesium</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 1 pasang sisi sejajar</p>
+       <p class="text-xs bg-pink-50 rounded p-2 text-pink-800 mb-2">✓ Ciri: Hanya 1 pasang sisi sejajar, 4 sisi</p>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 Luas = ½(a+b)×t</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Gelas, pot</p>
+      </div>
+     </div><!-- BANGUN RUANG -->
+     <div id="materi-ruang" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Kubus -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-blue-200">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded flex items-center justify-center text-xl shadow">
+         🔷
+        </div>
+        <h3 class="font-bold text-blue-700 text-lg">Kubus</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 6 sisi persegi sama besar</p>
+       <div class="text-xs bg-blue-50 rounded p-2 text-blue-800 mb-2 space-y-1">
+        <p>✓ Sisi: 6 | Rusuk: 12 | Titik Sudut: 8</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = s³ | Luas = 6s²</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Dadu, kotak kado</p>
+      </div><!-- Balok -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-purple-200" style="animation-delay: 0.1s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded flex items-center justify-center text-xl shadow">
+         📦
+        </div>
+        <h3 class="font-bold text-purple-700 text-lg">Balok</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 6 sisi persegi panjang</p>
+       <div class="text-xs bg-purple-50 rounded p-2 text-purple-800 mb-2 space-y-1">
+        <p>✓ Sisi: 6 | Rusuk: 12 | Titik Sudut: 8</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = p×l×t | Luas = 2(pl+pt+lt)</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Kotak sepatu, kulkas</p>
+      </div><!-- Tabung -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-green-200" style="animation-delay: 0.2s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded flex items-center justify-center text-xl shadow">
+         🥫
+        </div>
+        <h3 class="font-bold text-green-700 text-lg">Tabung</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 2 lingkaran sejajar + selimut</p>
+       <div class="text-xs bg-green-50 rounded p-2 text-green-800 mb-2 space-y-1">
+        <p>✓ Sisi: 3 | Rusuk: 2 | Titik Sudut: 0</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = πr²t | Luas = 2πr²+2πrt</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Kaleng, drum, pipa</p>
+      </div><!-- Kerucut -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-orange-200" style="animation-delay: 0.3s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded flex items-center justify-center text-xl shadow">
+         🍦
+        </div>
+        <h3 class="font-bold text-orange-700 text-lg">Kerucut</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> Alas lingkaran + 1 titik puncak</p>
+       <div class="text-xs bg-orange-50 rounded p-2 text-orange-800 mb-2 space-y-1">
+        <p>✓ Sisi: 2 | Rusuk: 1 | Titik Sudut: 1</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = ⅓πr²t | Luas = πr²+πrs</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Es krim cone, topi ultah</p>
+      </div><!-- Bola -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-pink-200" style="animation-delay: 0.4s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-xl shadow">
+         ⚫
+        </div>
+        <h3 class="font-bold text-pink-700 text-lg">Bola</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> Semua titik tepi sama dari pusat</p>
+       <div class="text-xs bg-pink-50 rounded p-2 text-pink-800 mb-2 space-y-1">
+        <p>✓ Sisi: 1 | Rusuk: 0 | Titik Sudut: 0</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = ⁴⁄₃πr³ | Luas = 4πr²</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Bola sepak, kelereng</p>
+      </div><!-- Prisma -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-cyan-200" style="animation-delay: 0.5s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded flex items-center justify-center text-xl shadow">
+         ▬
+        </div>
+        <h3 class="font-bold text-cyan-700 text-lg">Prisma</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 2 alas poligon sejajar + sisi tegak</p>
+       <div class="text-xs bg-cyan-50 rounded p-2 text-cyan-800 mb-2 space-y-1">
+        <p>✓ Sisi: n+2 | Rusuk: 3n | Titik Sudut: 2n</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = Luas alas × t</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Tenda, saluran air</p>
+      </div><!-- Limas -->
+      <div class="card-glass rounded-2xl p-5 shadow-lg slide-in border border-indigo-200" style="animation-delay: 0.6s">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded flex items-center justify-center text-xl shadow">
+         △
+        </div>
+        <h3 class="font-bold text-indigo-700 text-lg">Limas</h3>
+       </div>
+       <p class="text-sm text-gray-700 mb-2"><strong>Definisi:</strong> 1 alas poligon + sisi segitiga</p>
+       <div class="text-xs bg-indigo-50 rounded p-2 text-indigo-800 mb-2 space-y-1">
+        <p>✓ Sisi: n+1 | Rusuk: 2n | Titik Sudut: n+1</p>
+       </div>
+       <p class="text-xs bg-yellow-50 rounded p-2 text-yellow-800 font-mono mb-2">📐 V = ⅓ × Luas alas × t</p>
+       <p class="text-xs text-gray-600">🏠 Contoh: Piramida, topi</p>
+      </div>
+     </div>
+    </section><!-- HALAMAN TEBAK GAMBAR -->
+    <section id="page-tebak" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-2 text-center">🎯 TEBAK GAMBAR</h2>
+     <p class="text-center text-white/80 mb-6">Tebak bangun apa ini! Setiap jawaban benar +10⭐</p>
+     <div class="card-glass rounded-3xl p-8 shadow-xl max-w-md mx-auto border border-white/20">
+      <div id="tebak-shape" class="flex justify-center items-center mb-6 h-40 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+       <!-- Shape akan diisi di sini -->
+      </div>
+      <p id="tebak-question" class="text-center font-bold text-gray-700 mb-6 text-lg">Bangun apakah ini?</p>
+      <div id="tebak-options" class="grid grid-cols-2 gap-3 mb-4">
+       <!-- Options akan diisi di sini -->
+      </div>
+      <div id="tebak-feedback" class="mt-4 text-center font-bold text-lg hidden p-4 rounded-xl"></div>
+      <div id="tebak-next-container" class="text-center mt-4">
+       <button onclick="nextTebak(); playSound('click')" id="tebak-next" class="hidden btn-game bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-full font-bold"> Soal Berikutnya → </button>
+      </div>
+      <div class="mt-6">
+       <div class="flex justify-between text-xs text-gray-500 mb-2">
+        <span>Progress</span> <span id="tebak-progress-text">0/5</span>
+       </div>
+       <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+        <div id="tebak-progress-bar" class="h-full bg-gradient-to-r from-green-400 to-blue-500 progress-fill" style="width:0%"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- HALAMAN QUIZ -->
+    <section id="page-quiz" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-2 text-center">❓ QUIZ INTERAKTIF</h2>
+     <p class="text-center text-white/80 mb-6">Jawab dengan benar! Setiap jawaban +10⭐</p>
+     <div class="card-glass rounded-3xl p-8 shadow-xl max-w-2xl mx-auto border border-white/20">
+      <div class="flex justify-between items-center mb-6">
+       <span id="quiz-progress-text" class="text-sm font-bold text-purple-700">Soal 1 dari 15</span>
+       <div class="flex gap-1" id="quiz-timer">
+        <div class="w-2 h-2 bg-purple-300 rounded-full animate-pulse"></div>
+        <div class="w-2 h-2 bg-purple-300 rounded-full animate-pulse" style="animation-delay: 0.1s"></div>
+        <div class="w-2 h-2 bg-purple-300 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+       </div>
+      </div>
+      <p id="quiz-question" class="font-bold text-gray-800 text-lg mb-6 text-center leading-relaxed"></p>
+      <div id="quiz-options" class="space-y-3 mb-4">
+       <!-- Options akan diisi di sini -->
+      </div>
+      <div id="quiz-feedback" class="mt-4 text-center font-bold text-lg hidden p-4 rounded-xl"></div>
+      <div class="text-center mt-4">
+       <button onclick="nextQuiz(); playSound('click')" id="quiz-next" class="hidden btn-game bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full font-bold"> Soal Berikutnya → </button>
+      </div>
+      <div class="mt-6">
+       <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-purple-400 to-pink-500 progress-fill" style="width:0%"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- HALAMAN LATIHAN SOAL -->
+    <section id="page-latihan" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-2 text-center">🧮 LATIHAN MENGHITUNG</h2>
+     <p class="text-center text-white/80 mb-6">Hitung dengan cermat! +10⭐ per soal benar</p>
+     <div class="card-glass rounded-3xl p-8 shadow-xl max-w-2xl mx-auto border border-white/20">
+      <div id="latihan-problem" class="mb-6">
+       <!-- Problem akan diisi di sini -->
+      </div>
+      <div class="flex gap-2 items-end mb-4">
+       <div class="flex-1">
+        <label for="latihan-answer" class="block text-sm font-bold text-gray-700 mb-2">Masukkan Jawaban:</label> <input type="number" id="latihan-answer" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:border-green-500 focus:outline-none font-bold text-lg" placeholder="..." step="0.01">
+       </div><button onclick="checkLatihan(); playSound('click')" class="btn-game bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-lg font-bold"> Cek </button>
+      </div>
+      <div id="latihan-feedback" class="text-center font-bold text-lg hidden p-4 rounded-xl"></div>
+      <div class="text-center mt-4">
+       <button onclick="nextLatihan(); playSound('click')" id="latihan-next" class="hidden btn-game bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-2 rounded-full font-bold"> Soal Berikutnya → </button>
+      </div>
+      <div class="mt-6">
+       <div class="flex justify-between text-xs text-gray-500 mb-2">
+        <span>Progress</span> <span id="latihan-progress-text">0/8</span>
+       </div>
+       <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+        <div id="latihan-progress-bar" class="h-full bg-gradient-to-r from-green-400 to-teal-500 progress-fill" style="width:0%"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- HALAMAN VIDEO INTERAKTIF -->
+<section id="page-video" class="hidden slide-in py-6 min-h-screen">
+
+  <h2 class="text-3xl font-bold text-white drop-shadow mb-2 text-center">
+    ▶️ VIDEO PEMBELAJARAN
+  </h2>
+
+  <p class="text-center text-white/80 mb-6">
+    Pilih video pembelajaran yang ingin ditonton 📚
+  </p>
+
+  <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+
+    <!-- VIDEO BANGUN DATAR -->
+    <div class="card-glass rounded-3xl p-6 shadow-xl border border-white/20">
+
+      <div class="text-center mb-4">
+        <div class="text-6xl mb-3">📐</div>
+
+        <h3 class="text-2xl font-bold text-blue-700 mb-2">
+          Bangun Datar
+        </h3>
+
+        <p class="text-gray-600 text-sm">
+          Pelajari persegi, segitiga, lingkaran, dan lainnya.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 text-center mb-4">
+
+  <div class="text-7xl mb-4">🎥</div>
+
+  <p class="text-gray-700 font-bold mb-4">
+    Video Pembelajaran Bangun Datar
+  </p>
+
+  <a 
+    href="https://youtu.be/EB2rOeSnheY?si=yfMG_HSbESVL8S7x"
+    target="_blank"
+    onclick="playSound('success')"
+    class="btn-game inline-block bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg">
+    
+    ▶️ Tonton Video
+    
+  </a>
+
+</div>
+      
+
+    </div>
+
+    <!-- VIDEO BANGUN RUANG -->
+    <div class="card-glass rounded-3xl p-6 shadow-xl border border-white/20">
+
+      <div class="text-center mb-4">
+        <div class="text-6xl mb-3">📦</div>
+
+        <h3 class="text-2xl font-bold text-purple-700 mb-2">
+          Bangun Ruang
+        </h3>
+
+        <p class="text-gray-600 text-sm">
+          Pelajari kubus, balok, tabung, bola, dan lainnya.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 text-center mb-4">
+
+  <div class="text-7xl mb-4">🎥</div>
+
+  <p class="text-gray-700 font-bold mb-4">
+    Video Pembelajaran Bangun Ruang
+  </p>
+
+  <a 
+    href="https://youtu.be/pDIxGCfFIO4?si=S5SaVp4lXeqOfrSX"
+    target="_blank"
+    onclick="playSound('success')"
+    class="btn-game inline-block bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg">
+    
+    ▶️ Tonton Video
+    
+  </a>
+
+</div>
+
+      
+
+    </div>
+
+  </div>
+
+</section> <!-- HALAMAN SKOR -->
+    <section id="page-skor" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-6 text-center">🏆 HALAMAN SKOR</h2>
+     <div class="max-w-2xl mx-auto">
+      <div class="card-glass rounded-3xl p-8 shadow-xl text-center border border-white/20 mb-6">
+       <div class="text-7xl mb-4 animate-bounce">
+        🏆
+       </div>
+       <p class="text-4xl font-bold bg-gradient-to-r from-yellow-500 to-yellow-600 bg-clip-text text-transparent mb-2" id="skor-total">0</p>
+       <p class="text-gray-600 mb-6">Total Poin Kamu</p>
+       <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4">
+         <p class="text-sm text-gray-600 mb-1">Tebak</p>
+         <p class="text-2xl font-bold text-blue-700" id="skor-tebak">0</p>
+        </div>
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4">
+         <p class="text-sm text-gray-600 mb-1">Quiz</p>
+         <p class="text-2xl font-bold text-purple-700" id="skor-quiz">0</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4">
+         <p class="text-sm text-gray-600 mb-1">Latihan</p>
+         <p class="text-2xl font-bold text-green-700" id="skor-latihan">0</p>
+        </div>
+       </div><button onclick="resetSkor(); playSound('click')" class="btn-game bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold text-sm"> 🔄 Reset Skor </button>
+      </div>
+      <div class="card-glass rounded-3xl p-6 shadow-xl border border-white/20">
+       <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-yellow-500"></i> Pencapaian</h3>
+       <div class="space-y-3">
+        <div class="flex items-center justify-between bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-4" id="achievement-1">
+         <span class="font-bold text-gray-700">🌟 Pemula</span> <span class="text-sm text-gray-600">50+ poin</span>
+        </div>
+        <div class="flex items-center justify-between bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg p-4" id="achievement-2">
+         <span class="font-bold text-gray-700">⭐ Ahli</span> <span class="text-sm text-gray-600">150+ poin</span>
+        </div>
+        <div class="flex items-center justify-between bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-4" id="achievement-3">
+         <span class="font-bold text-gray-700">🏆 Master</span> <span class="text-sm text-gray-600">300+ poin</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- HALAMAN TENTANG -->
+    <section id="page-tentang" class="hidden slide-in py-6 min-h-screen">
+     <h2 class="text-3xl font-bold text-white drop-shadow mb-6 text-center">ℹ️ TENTANG APLIKASI</h2>
+     <div class="max-w-2xl mx-auto space-y-6">
+      <div class="card-glass rounded-3xl p-8 shadow-xl border border-white/20">
+       <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="info" class="w-6 h-6 text-blue-600"></i> Informasi Umum</h3>
+       <div class="space-y-3 text-gray-700">
+        <p><strong>Nama Aplikasi:</strong> Game Edukasi Bangun Datar &amp; Bangun Ruang Teguh WonderMath</p>
+        <p><strong>Versi:</strong> Revisi Berkali kali hehe:</p>
+        <p><strong>Kategori:</strong> Edukasi Matematika</p>
+        <p><strong>Target Pengguna:</strong> Siswa SD-SMP dan Mahasiswa Pendidikan</p>
+       </div>
+      </div>
+      <div class="card-glass rounded-3xl p-8 shadow-xl border border-white/20">
+       <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-6 h-6 text-purple-600"></i> Pembuat</h3>
+       <div class="space-y-2 text-gray-700">
+        <p class="text-xl font-bold text-purple-700" id="creator-name-about">Muhammad Teguh Herlambang (255050016)</p>
+        <p><strong>Program Studi:</strong> Pendidikan Matematika</p>
+        <p><strong>Institusi:</strong> Universitas Pasundan (UNPAS)</p>
+        <p><strong>Email:</strong> muhammadteguh20192020@gmail.com </p>
+       </div>
+      </div>
+      <div class="card-glass rounded-3xl p-8 shadow-xl border border-white/20">
+       <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-green-600"></i> Tujuan</h3>
+       <ul class="space-y-2 text-gray-700 list-disc list-inside">
+        <li>Membuat pembelajaran matematika lebih interaktif dan menyenangkan</li>
+        <li>Membantu siswa memahami bangun datar &amp; bangun ruang dengan cara yang fun</li>
+        <li>Meningkatkan motivasi belajar melalui sistem gamifikasi (poin &amp; reward)</li>
+        <li>Menyediakan alat bantu belajar yang mudah diakses untuk semua kalangan</li>
+       </ul>
+      </div>
+      <div class="card-glass rounded-3xl p-8 shadow-xl border border-white/20">
+       <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="lightbulb" class="w-6 h-6 text-yellow-600"></i> Fitur Utama</h3>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="bg-blue-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-blue-700">📚 Materi Lengkap</p>
+        </div>
+        <div class="bg-purple-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-purple-700">❓ Quiz 15 Soal</p>
+        </div>
+        <div class="bg-green-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-green-700">🧮 Latihan Soal</p>
+        </div>
+        <div class="bg-pink-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-pink-700">🎯 Mini Game</p>
+        </div>
+        <div class="bg-orange-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-orange-700">▶️ Video Tutorial</p>
+        </div>
+        <div class="bg-yellow-50 rounded-lg p-3 text-center">
+         <p class="font-bold text-yellow-700">🏆 Sistem Poin</p>
+        </div>
+       </div>
+      </div><button onclick="showPage('menu'); playSound('click')" class="w-full btn-game btn-premium text-white font-bold py-3 rounded-full"> ← Kembali ke Menu </button>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+// ===== STATE MANAGEMENT =====
+let score = { tebak: 0, quiz: 0, latihan: 0 };
+let currentPage = 'opening';
+let soundEnabled = true;
+
+// Config
+const defaultConfig = {
+  main_title: 'Game Edukasi Bangun Datar & Bangun Ruang',
+  creator_name: 'Muhammad Teguh',
+  mascot_name: 'Teguh WonderMath'
+};
+
+function applyConfig(config) {
+  document.getElementById('splash-title')?.textContent && (document.getElementById('splash-title').textContent = config.main_title || defaultConfig.main_title);
+  document.getElementById('opening-title')?.textContent && (document.getElementById('opening-title').textContent = config.main_title || defaultConfig.main_title);
+  document.getElementById('creator-text')?.innerHTML && (document.getElementById('creator-text').innerHTML = `Dibuat oleh: <strong>${config.creator_name || defaultConfig.creator_name}</strong>`);
+  document.getElementById('creator-name-about')?.textContent && (document.getElementById('creator-name-about').textContent = config.creator_name || defaultConfig.creator_name);
+  const names = (config.mascot_name || defaultConfig.mascot_name).split(' ');
+  const firstName = names[0];
+  document.getElementById('mascot-greeting')?.innerHTML && (document.getElementById('mascot-greeting').innerHTML = `👋 Hai! Aku <strong>${config.mascot_name || defaultConfig.mascot_name}</strong>, siap belajar? 🎓`);
+  document.getElementById('mascot-name-opening')?.textContent && (document.getElementById('mascot-name-opening').textContent = config.mascot_name || defaultConfig.mascot_name);
+  document.getElementById('mascot-tip-name')?.textContent && (document.getElementById('mascot-tip-name').textContent = firstName);
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+      recolorables: [],
+      borderables: [],
+      fontEditable: undefined,
+      fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['main_title', config.main_title || defaultConfig.main_title],
+      ['creator_name', config.creator_name || defaultConfig.creator_name],
+      ['mascot_name', config.mascot_name || defaultConfig.mascot_name]
+    ])
+  });
+}
+
+// ===== SOUND SYSTEM =====
+function playSound(type) {
+  if (!soundEnabled) return;
+  // Web Audio API untuk suara
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const now = audioContext.currentTime;
+  
+  if (type === 'click') {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.frequency.setValueAtTime(800, now);
+    osc.frequency.exponentialRampToValueAtTime(600, now + 0.05);
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  } else if (type === 'success') {
+    const notes = [523, 659, 784];
+    notes.forEach((freq, i) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      gain.gain.setValueAtTime(0.2, now + i * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.15);
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.15);
+    });
+  }
+}
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.classList.add('hidden'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.remove('hidden');
+    target.classList.add('slide-in');
+  }
+  document.getElementById('header-bar').classList.toggle('hidden', page === 'opening');
+  currentPage = page;
+  
+  if (page === 'tebak') initTebak();
+  if (page === 'quiz') initQuiz();
+  if (page === 'latihan') initLatihan();
+  if (page === 'skor') updateSkorPage();
+  
+  lucide.createIcons();
+  window.scrollTo(0, 0);
+}
+
+function showMateri(type) {
+  document.getElementById('materi-datar').classList.toggle('hidden', type !== 'datar');
+  document.getElementById('materi-ruang').classList.toggle('hidden', type !== 'ruang');
+  
+  document.getElementById('btn-datar').className = type === 'datar' 
+    ? 'btn-game bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-full font-bold shadow-md' 
+    : 'btn-game bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-full font-bold backdrop-blur border border-white/30';
+  document.getElementById('btn-ruang').className = type === 'ruang' 
+    ? 'btn-game bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full font-bold shadow-md' 
+    : 'btn-game bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-full font-bold backdrop-blur border border-white/30';
+}
+
+// ===== TEBAK GAMBAR GAME =====
+const tebakData = [
+  { svg: '<svg width="80" height="80"><rect x="10" y="10" width="60" height="60" fill="#3b82f6" rx="4"/></svg>', answer: 'Persegi', options: ['Persegi', 'Segitiga', 'Lingkaran', 'Balok'] },
+  { svg: '<svg width="80" height="80"><circle cx="40" cy="40" r="30" fill="#f59e0b"/></svg>', answer: 'Lingkaran', options: ['Bola', 'Lingkaran', 'Tabung', 'Persegi'] },
+  { svg: '<svg width="80" height="80"><polygon points="40,5 5,75 75,75" fill="#10b981"/></svg>', answer: 'Segitiga', options: ['Kerucut', 'Persegi', 'Segitiga', 'Kubus'] },
+  { svg: '<svg width="80" height="80"><rect x="5" y="20" width="70" height="40" fill="#8b5cf6" rx="3"/></svg>', answer: 'Persegi Panjang', options: ['Balok', 'Persegi Panjang', 'Kubus', 'Persegi'] },
+  { svg: '<svg width="80" height="80" viewBox="0 0 80 80"><path d="M20,55 L20,25 L45,20 L45,50 Z" fill="#3b82f6" opacity="0.8"/><path d="M20,25 L40,18 L65,23 L45,28 Z" fill="#60a5fa"/><path d="M45,20 L65,15 L65,45 L45,50 Z" fill="#2563eb"/></svg>', answer: 'Kubus', options: ['Persegi', 'Balok', 'Kubus', 'Tabung'] }
+];
+
+let tebakIdx = 0, tebakAnswered = false;
+
+function initTebak() {
+  tebakIdx = 0;
+  renderTebak();
+}
+
+function renderTebak() {
+  tebakAnswered = false;
+  const item = tebakData[tebakIdx];
+  document.getElementById('tebak-shape').innerHTML = item.svg;
+  document.getElementById('tebak-feedback').classList.add('hidden');
+  document.getElementById('tebak-next').classList.add('hidden');
+  const shuffled = [...item.options].sort(() => Math.random() - 0.5);
+  document.getElementById('tebak-options').innerHTML = shuffled.map(o => `
+    <button onclick="answerTebak('${o}'); playSound('click')" class="btn-game border-2 border-gray-300 rounded-xl py-3 font-bold text-gray-700 hover:border-blue-500 hover:bg-blue-50 transition">
+      ${o}
+    </button>
+  `).join('');
+  document.getElementById('tebak-progress-text').textContent = `${tebakIdx}/${tebakData.length}`;
+  document.getElementById('tebak-progress-bar').style.width = `${(tebakIdx/tebakData.length)*100}%`;
+}
+
+function answerTebak(ans) {
+  if (tebakAnswered) return;
+  tebakAnswered = true;
+  const correct = tebakData[tebakIdx].answer === ans;
+  const fb = document.getElementById('tebak-feedback');
+  fb.classList.remove('hidden');
+  if (correct) {
+    fb.textContent = '✅ Benar! +10 ⭐';
+    fb.className = 'mt-4 text-center font-bold text-lg text-green-600 bg-green-100 border-2 border-green-300';
+    score.tebak += 10;
+    addScore(10);
+    playSound('success');
+  } else {
+    fb.textContent = `❌ Salah! Jawaban: ${tebakData[tebakIdx].answer}`;
+    fb.className = 'mt-4 text-center font-bold text-lg text-red-600 bg-red-100 border-2 border-red-300';
+  }
+  if (tebakIdx < tebakData.length - 1) {
+    document.getElementById('tebak-next').classList.remove('hidden');
+  } else {
+    setTimeout(() => { fb.textContent += ' 🎉 Selesai!'; }, 500);
+  }
+  document.getElementById('tebak-progress-text').textContent = `${tebakIdx+1}/${tebakData.length}`;
+  document.getElementById('tebak-progress-bar').style.width = `${((tebakIdx+1)/tebakData.length)*100}%`;
+}
+
+function nextTebak() {
+  tebakIdx++;
+  renderTebak();
+}
+
+// ===== QUIZ =====
+const quizData = [
+  { q: 'Apa pengertian balok?', opts: ['Bangun ruang dengan 6 sisi persegi panjang', 'Bangun datar dengan 4 sisi', 'Bangun ruang dengan 6 sisi persegi sama', 'Bangun dengan alas lingkaran'], ans: 0 },
+  { q: 'Berapa jumlah sisi kubus?', opts: ['4', '8', '6', '12'], ans: 2 },
+  { q: 'Bangun apa yang memiliki 3 sisi?', opts: ['Persegi', 'Lingkaran', 'Segitiga', 'Kerucut'], ans: 2 },
+  { q: 'Rumus luas persegi adalah...', opts: ['π × r²', 's × s', 'p × l', '½ × a × t'], ans: 1 },
+  { q: 'Contoh benda berbentuk tabung adalah...', opts: ['Bola basket', 'Kaleng minuman', 'Dadu', 'Buku'], ans: 1 },
+  { q: 'Berapa titik sudut pada limas segi empat?', opts: ['4', '5', '6', '8'], ans: 1 },
+  { q: 'Bangun datar apa yang semua sisinya sama panjang?', opts: ['Persegi panjang', 'Persegi', 'Lingkaran', 'Trapesium'], ans: 1 },
+  { q: 'Apa perbedaan utama kubus dan balok?', opts: ['Tidak ada', 'Sisi kubus persegi, balok persegi panjang', 'Jumlah sisinya', 'Bentuk alasnya'], ans: 1 },
+  { q: 'Rumus volume tabung adalah...', opts: ['πr²t', '½πr²t', 'πrt', '2πrt'], ans: 0 },
+  { q: 'Bola memiliki berapa sisi?', opts: ['0', '1', '2', '∞'], ans: 1 },
+  { q: 'Segitiga dengan ketiga sisinya sama disebut...', opts: ['Segitiga siku-siku', 'Segitiga sama sisi', 'Segitiga sama kaki', 'Segitiga sembarang'], ans: 1 },
+  { q: 'Rumus luas lingkaran adalah...', opts: ['2πr', 'πr²', 'πd', '½πr²'], ans: 1 },
+  { q: 'Prisma memiliki berapa pasang sisi sejajar?', opts: ['0', '1', '2', '3'], ans: 2 },
+  { q: 'Kerucut memiliki berapa titik sudut?', opts: ['0', '1', '2', '3'], ans: 1 },
+  { q: 'Jumlah rusuk pada balok adalah...', opts: ['6', '8', '12', '15'], ans: 2 }
+];
+
+let quizIdx = 0, quizAnswered = false;
+
+function initQuiz() {
+  quizIdx = 0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  quizAnswered = false;
+  const item = quizData[quizIdx];
+  document.getElementById('quiz-question').textContent = item.q;
+  document.getElementById('quiz-feedback').classList.add('hidden');
+  document.getElementById('quiz-next').classList.add('hidden');
+  document.getElementById('quiz-progress-text').textContent = `Soal ${quizIdx + 1} dari ${quizData.length}`;
+  document.getElementById('quiz-options').innerHTML = item.opts.map((o, i) => `
+    <button onclick="answerQuiz(${i}); playSound('click')" class="btn-game w-full text-left border-2 border-gray-300 rounded-xl px-4 py-3 font-medium text-gray-700 hover:border-purple-500 hover:bg-purple-50 transition">
+      ${String.fromCharCode(65+i)}. ${o}
+    </button>
+  `).join('');
+  document.getElementById('quiz-progress-bar').style.width = `${(quizIdx/quizData.length)*100}%`;
+}
+
+function answerQuiz(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const correct = quizData[quizIdx].ans === idx;
+  const fb = document.getElementById('quiz-feedback');
+  fb.classList.remove('hidden');
+  if (correct) {
+    fb.textContent = '✅ Benar! +10 ⭐';
+    fb.className = 'mt-4 text-center font-bold text-lg text-green-600 bg-green-100 border-2 border-green-300 p-4 rounded-xl';
+    score.quiz += 10;
+    addScore(10);
+    playSound('success');
+  } else {
+    fb.textContent = `❌ Salah! Jawaban: ${quizData[quizIdx].opts[quizData[quizIdx].ans]}`;
+    fb.className = 'mt-4 text-center font-bold text-lg text-red-600 bg-red-100 border-2 border-red-300 p-4 rounded-xl';
+  }
+  if (quizIdx < quizData.length - 1) {
+    document.getElementById('quiz-next').classList.remove('hidden');
+  }
+  document.getElementById('quiz-progress-bar').style.width = `${((quizIdx+1)/quizData.length)*100}%`;
+}
+
+function nextQuiz() {
+  quizIdx++;
+  renderQuiz();
+}
+
+// ===== LATIHAN SOAL =====
+let latihanProblems = [];
+let latihanIdx = 0;
+
+function generateLatihan() {
+  latihanProblems = [];
+  const s1 = Math.floor(Math.random()*10)+2;
+  latihanProblems.push({ text: `Hitung <strong>luas persegi</strong> dengan sisi = <strong>${s1} cm</strong>`, formula: `Luas = s × s = ${s1} × ${s1}`, answer: s1*s1, unit: 'cm²' });
+  const p1 = Math.floor(Math.random()*10)+3, l1 = Math.floor(Math.random()*8)+2;
+  latihanProblems.push({ text: `Hitung <strong>luas persegi panjang</strong> dengan p = <strong>${p1} cm</strong>, l = <strong>${l1} cm</strong>`, formula: `Luas = p × l = ${p1} × ${l1}`, answer: p1*l1, unit: 'cm²' });
+  const a = Math.floor(Math.random()*8)+3, b = Math.floor(Math.random()*8)+3, c = Math.floor(Math.random()*8)+3;
+  latihanProblems.push({ text: `Hitung <strong>keliling segitiga</strong> dengan sisi = <strong>${a} cm, ${b} cm, ${c} cm</strong>`, formula: `Keliling = ${a} + ${b} + ${c}`, answer: a+b+c, unit: 'cm' });
+  const s2 = Math.floor(Math.random()*12)+2;
+  latihanProblems.push({ text: `Hitung <strong>keliling persegi</strong> dengan sisi = <strong>${s2} cm</strong>`, formula: `Keliling = 4 × s = 4 × ${s2}`, answer: 4*s2, unit: 'cm' });
+  const r1 = Math.floor(Math.random()*6)+2;
+  latihanProblems.push({ text: `Hitung <strong>luas lingkaran</strong> dengan r = <strong>${r1} cm</strong> (π ≈ 3.14)`, formula: `Luas = π × r² = 3.14 × ${r1}²`, answer: Math.round(3.14 * r1 * r1), unit: 'cm²' });
+  const s3 = Math.floor(Math.random()*8)+2;
+  latihanProblems.push({ text: `Hitung <strong>volume kubus</strong> dengan sisi = <strong>${s3} cm</strong>`, formula: `Volume = s³ = ${s3}³`, answer: s3*s3*s3, unit: 'cm³' });
+  const p3 = Math.floor(Math.random()*8)+2, l3 = Math.floor(Math.random()*6)+2, t3 = Math.floor(Math.random()*6)+2;
+  latihanProblems.push({ text: `Hitung <strong>volume balok</strong> dengan p = <strong>${p3} cm</strong>, l = <strong>${l3} cm</strong>, t = <strong>${t3} cm</strong>`, formula: `Volume = p×l×t = ${p3}×${l3}×${t3}`, answer: p3*l3*t3, unit: 'cm³' });
+}
+
+function initLatihan() {
+  generateLatihan();
+  latihanIdx = 0;
+  renderLatihan();
+}
+
+function renderLatihan() {
+  const item = latihanProblems[latihanIdx];
+  document.getElementById('latihan-problem').innerHTML = `
+    <p class="text-gray-800 text-lg mb-3">${item.text}</p>
+    <p class="text-sm text-gray-600 bg-yellow-50 rounded p-3 font-mono border-l-4 border-yellow-400">
+      💡 Rumus: ${item.formula} = ?
+    </p>
+  `;
+  document.getElementById('latihan-answer').value = '';
+  document.getElementById('latihan-feedback').classList.add('hidden');
+  document.getElementById('latihan-next').classList.add('hidden');
+  document.getElementById('latihan-progress-text').textContent = `${latihanIdx}/${latihanProblems.length}`;
+  document.getElementById('latihan-progress-bar').style.width = `${(latihanIdx/latihanProblems.length)*100}%`;
+}
+
+function checkLatihan() {
+  const val = parseFloat(document.getElementById('latihan-answer').value);
+  const item = latihanProblems[latihanIdx];
+  const fb = document.getElementById('latihan-feedback');
+  fb.classList.remove('hidden');
+  if (val === item.answer) {
+    fb.textContent = `✅ Benar! ${item.answer} ${item.unit} +10 ⭐`;
+    fb.className = 'text-center font-bold text-lg text-green-600 bg-green-100 border-2 border-green-300 p-4 rounded-xl';
+    score.latihan += 10;
+    addScore(10);
+    playSound('success');
+  } else {
+    fb.textContent = `❌ Jawaban benar: ${item.answer} ${item.unit}`;
+    fb.className = 'text-center font-bold text-lg text-red-600 bg-red-100 border-2 border-red-300 p-4 rounded-xl';
+  }
+  if (latihanIdx < latihanProblems.length - 1) {
+    document.getElementById('latihan-next').classList.remove('hidden');
+  }
+  document.getElementById('latihan-progress-text').textContent = `${latihanIdx+1}/${latihanProblems.length}`;
+  document.getElementById('latihan-progress-bar').style.width = `${((latihanIdx+1)/latihanProblems.length)*100}%`;
+}
+
+function nextLatihan() {
+  latihanIdx++;
+  renderLatihan();
+}
+
+
+
+// ===== SCORE MANAGEMENT =====
+function addScore(pts) {
+  const total = score.tebak + score.quiz + score.latihan;
+  document.getElementById('score-display').textContent = total;
+  document.getElementById('trophy-display').textContent = Math.floor(total / 50);
+}
+
+function updateSkorPage() {
+  const total = score.tebak + score.quiz + score.latihan;
+  document.getElementById('skor-total').textContent = total + ' ⭐';
+  document.getElementById('skor-tebak').textContent = score.tebak;
+  document.getElementById('skor-quiz').textContent = score.quiz;
+  document.getElementById('skor-latihan').textContent = score.latihan;
+  
+  // Achievement check
+  if (total >= 50) document.getElementById('achievement-1').style.opacity = '1';
+  if (total >= 150) document.getElementById('achievement-2').style.opacity = '1';
+  if (total >= 300) document.getElementById('achievement-3').style.opacity = '1';
+}
+
+function resetSkor() {
+  score = { tebak: 0, quiz: 0, latihan: 0 };
+  addScore(0);
+  updateSkorPage();
+  playSound('click');
+}
+
+// Event listeners
+document.getElementById('latihan-answer')?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    checkLatihan();
+    playSound('click');
+  }
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fe30c8a71c8b907',t:'MTc3OTE5MzE1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
